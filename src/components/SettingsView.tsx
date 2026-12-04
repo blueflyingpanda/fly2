@@ -18,7 +18,7 @@ import { ScheduleEditor } from "./ScheduleEditor";
 
 export function SettingsView({ onOpenAirports }: { onOpenAirports: () => void }) {
   const { t, locale, setLocale } = useLocale();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, accent, setAccent } = useTheme();
   const { toast } = useToast();
   const { logout } = useAuth();
   const { info, patch } = useChat();
@@ -108,6 +108,17 @@ export function SettingsView({ onOpenAirports }: { onOpenAirports: () => void })
               />
             </div>
             <div className="flex flex-col gap-2">
+              <span className="text-sm font-medium text-text">{t.set_accent}</span>
+              <SegmentedControl<"lavender" | "blue">
+                value={accent}
+                onChange={setAccent}
+                segments={[
+                  { value: "lavender", label: t.set_accentLavender },
+                  { value: "blue", label: t.set_accentBlue },
+                ]}
+              />
+            </div>
+            <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-text">{t.set_language}</span>
               <SegmentedControl<LocaleCode>
                 value={locale}
@@ -115,6 +126,7 @@ export function SettingsView({ onOpenAirports }: { onOpenAirports: () => void })
                 segments={[
                   { value: "en", label: "English" },
                   { value: "ru", label: "Русский" },
+                  { value: "ro", label: "Română" },
                 ]}
               />
             </div>
